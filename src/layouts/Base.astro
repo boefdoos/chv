@@ -12,7 +12,11 @@ const siteUrl = 'https://www.chronische-hyperventilatie.be';
 const rawPath = Astro.url.pathname;
 const normPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
 const pageUrl = `${siteUrl}${normPath}`;
-const fullTitle = title === 'Home' ? 'Chronische Hyperventilatie | Wetenschappelijk onderbouwde informatie' : `${title} | Chronische Hyperventilatie`;
+// Titels die 'hyperventilatie' al bevatten krijgen geen achtervoegsel: dat scheelt
+// 28 tekens in het zoekresultaat en vermijdt dat de merknaam dubbel in de titel staat.
+const fullTitle = title === 'Home'
+  ? 'Chronische Hyperventilatie | Wetenschappelijk onderbouwde informatie'
+  : (/hyperventilatie/i.test(title) ? title : `${title} | Chronische Hyperventilatie`);
 ---
 
 <!DOCTYPE html>
